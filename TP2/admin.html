@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="hojas/styles_admin.css">
+    <title>Administración</title>
+</head>
+
+<body>
+    <header>
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="index.html">Página Principal</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="usuarios.html">Registrar Usuario</a></li>
+            </ul>
+        </nav>
+
+        <h1>Administración de Stock y Productos</h1>
+        <h3>Nutritional Supplements Store</h3>
+
+        <div class="avatar">
+            <img class="logo-circular" src="imagenes/logo.png" alt="Logo de la Tienda">
+        </div>
+    </header>
+
+    <main class="flex">
+        <section class="form-container">
+            <h3>Agregar Productos</h3>
+            <form action="procesar_producto.php" method="POST">
+                <label for="tipo">Tipo de producto</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">Seleccione...</option>
+                    <option value="Proteína">Proteína</option>
+                    <option value="Vitaminas">Vitaminas</option>
+                    <option value="Aminoácidos">Aminoácidos</option>
+                    <option value="Suplemento Energético">Suplemento Energético</option>
+                </select>
+
+                <label for="precio">Precio ($)</label>
+                <input type="number" id="precio" name="precio" step="0.01" min="0" required>
+
+                <label for="stock">Cantidad en stock</label>
+                <input type="number" id="stock" name="stock" min="0" required>
+
+                <button type="submit">Agregar Producto</button>
+            </form>
+        </section>
+
+        <section class="form-container">
+            <h3>Eliminar Productos</h3>
+            <form action="eliminar_producto.php" method="POST">
+                <label for="id_producto_eliminar">ID del Producto</label>
+                <input type="text" id="id_producto_eliminar" name="id_producto" required>
+                <button type="submit">Eliminar Producto</button>
+            </form>
+        </section>
+
+        <section class="form-container">
+            <h3>Actualizar Productos</h3>
+            <form action="actualizar_producto.php" method="POST">
+                <label for="id_producto_actualizar">ID del Producto</label>
+                <input type="text" id="id_producto_actualizar" name="id_producto" required>
+
+                <label for="precio_actualizar">Nuevo Precio ($)</label>
+                <input type="number" id="precio_actualizar" name="precio" step="0.01" min="0">
+
+                <label for="stock_actualizar">Nueva Cantidad en Stock</label>
+                <input type="number" id="stock_actualizar" name="stock" min="0">
+
+                <button type="submit">Actualizar Producto</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p style="text-align:center;">&copy; 2025 Nutritional Supplements Store</p>
+    </footer>
+</body>
+</html>

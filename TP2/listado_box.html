@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="hojas/styles_box.css">
+  <title>Listado de Productos - Box</title>
+</head>
+<body>
+  <button class="btn-back" onclick="window.history.back()">⬅ Volver</button>
+
+  <!-- Enlace al carrito -->
+  <a href="carrito.html" class="btn-cart">🛒 Ver Carrito</a>
+
+  <h1>Listado de Productos (Box)</h1>
+
+  <div class="grid">
+    <div class="producto">
+      <img src="imagenes/suplemento.png" alt="Proteína Whey">
+      <h3>Proteína Whey</h3>
+      <p>$30</p>
+      <button onclick="agregarAlCarrito('Proteína Whey', 30)">Agregar al carrito</button>
+    </div>
+
+    <!-- Producto con oferta -->
+    <div class="producto">
+      <img src="imagenes/suplemento.png" alt="Creatina Monohidratada">
+      <h3>Creatina Monohidratada</h3>
+      <p class="precio">$25</p>
+      <p class="temporizador">
+        ⏳ Oferta termina en: <span id="tiempo-restante"></span>
+      </p>
+      <button id="btn-creatina" onclick="agregarAlCarrito('Creatina Monohidratada', 25)">Agregar al carrito</button>
+    </div>
+
+    <div id="mensaje" style="display:none;color:green;text-align:center;"></div>
+
+    <div class="producto">
+      <img src="imagenes/suplemento.png" alt="Multivitamínico">
+      <h3>Multivitamínico</h3>
+      <p>$15</p>
+      <button onclick="agregarAlCarrito('Multivitamínico', 15)">Agregar al carrito</button>
+    </div>
+  </div>
+
+  <!-- jQuery y scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/oferta.js"></script> <!-- nuevo script del contador -->
+</body>
+</html>
